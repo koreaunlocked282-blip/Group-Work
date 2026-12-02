@@ -602,6 +602,10 @@ html.ov-lock #sos,html.rp-on #sos{display:none}
 .ov>*:not(.grid-bg){margin-top:auto;margin-bottom:auto}
 .ov>.card,.ov>.tp-page{max-width:100%}
 </style>
+<style id="kug-css">
+#kug-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#1a1f36;color:#fff;padding:12px 18px;border-radius:999px;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99999;max-width:90vw;text-align:center}
+#kug-toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
 </head><body>
 <div id="cur" aria-hidden="true"></div>
 <div class="strip"><span>Anonymous reporting</span><span>No account needed</span><span>Private unless you choose to share</span></div>
@@ -909,7 +913,18 @@ function toggleMenu(){const o=$("#o-menu");if(o.classList.contains("on")){ov();r
 addEventListener("scroll",()=>{const o=$("#o-menu");if(o&&o.classList.contains("on"))ov()},{passive:true});
 function ovRaw(n){document.querySelectorAll(".ov").forEach(o=>{o.classList.remove("on");const s=o.querySelector(".scan");if(s){s.style.animation="none";s.offsetWidth;s.style.animation=""}});if(!n)SD={};if(n){$("#o-"+n).classList.add("on");if(n=="signup")su(0);if(n=="report")rp(0)}try{document.querySelector("header .dots").setAttribute("aria-expanded",n=="menu"?"true":"false")}catch(e){}const H=document.documentElement;H.classList.toggle("ov-lock",!!n&&n!="menu");const au=["report","login","signup"].includes(n);H.classList.toggle("rp-on",au);if(au)H.style.setProperty("--hh2",document.querySelector("header").offsetHeight+"px")}
 function ov(n){const S=history.state&&history.state.kuov;if(n&&n!="menu"){if(!S)try{history.pushState({kuov:1},"",location.href)}catch(e){}ovRaw(n)}else if(!n&&S){ovRaw();try{history.back()}catch(e){}}else ovRaw(n)}
-addEventListener("popstate",()=>{ovRaw()});
+addEventListener("popstate",()=>{window.__kuWasOv=!!document.querySelector(".ov.on");ovRaw()});
+/* Back-button guard: home page needs 3 Back presses to leave the site */
+(function(){
+var KT,tEl;
+function msg(n){var ko=document.documentElement.lang=="ko";
+if(ko)return n>1?"\ub4a4\ub85c\uac00\uae30\ub97c "+n+"\ubc88 \ub354 \ub204\ub974\uba74 \uc0ac\uc774\ud2b8\ub97c \ub098\uac11\ub2c8\ub2e4":"\ub4a4\ub85c\uac00\uae30\ub97c \ud55c \ubc88 \ub354 \ub204\ub974\uba74 \uc0ac\uc774\ud2b8\ub97c \ub098\uac11\ub2c8\ub2e4";
+return n>1?"Press Back "+n+" more times to leave the site":"Press Back once more to leave the site"}
+function toast(n){if(!tEl){tEl=document.createElement("div");tEl.id="kug-toast";tEl.setAttribute("role","status");document.body.appendChild(tEl)}
+tEl.textContent=msg(n);tEl.classList.add("on");clearTimeout(KT);KT=setTimeout(function(){tEl.classList.remove("on")},2600)}
+try{var st=history.state||{};if(!st.kug&&!st.kuov){history.replaceState({kug:1},"",location.href);history.pushState({kug:2},"",location.href);history.pushState({kug:3},"",location.href)}}catch(e){}
+addEventListener("popstate",function(e){var k=e.state&&e.state.kug;if(!k||window.__kuWasOv)return;toast(k)});
+})();
 const INFO={
 privacy:`<h2 style="font-size:2rem">Privacy notice</h2><p><b>Status: draft for a student prototype.</b> It has not had legal review and is not a statement of compliance with Korea's PIPA or any other law.</p>
 <h3>What we collect</h3><ul><li><b>Report content</b> you type: category, description, area, dates and the options you choose. Do not include names, phone numbers, addresses or ID numbers.</li><li><b>Evidence files</b> (optional photos and audio you attach), stored privately so that only moderators can open them. Photos are re-saved on your device before upload, which removes hidden data such as location. Audio files may contain hidden data that we do not remove.</li><li><b>Account data</b> if you sign up: email address, password (handled by the sign-in service, never visible to us), preferred language and optional student status, university and district.</li><li><b>Technical data</b>: to stop abuse we keep a salted one-way hash of your network address for rate limiting. The address itself is not stored.</li></ul>
