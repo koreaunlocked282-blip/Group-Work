@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || 'korea-unlocked-test-key' }}
+      KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       HAS_KS: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}
     steps:
       - uses: actions/checkout@v4
@@ -45,26 +45,23 @@ jobs:
           mkdir -p ~/.bubblewrap
           printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$SDK" > ~/.bubblewrap/config.json
 
-      # A repository secret keeps the same signing key forever (needed for updates and the Play Store).
-      # Without it, a test key is created and cached, so test builds can still be updated over each other for a while.
-      - name: Restore cached test keystore
-        if: env.HAS_KS != 'true'
-        uses: actions/cache@v4
-        with:
-          path: android/android.keystore
-          key: android-test-keystore-v1
+      # Signing secrets are required. Builds without them are refused, so no APK signed with a
+      # guessable test key is ever published to Releases.
+      - name: Require signing secrets
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KS_B64" ] || [ -z "$KS_PASS" ]; then
+            echo "::error title=Signing secrets missing::Set ANDROID_KEYSTORE_B64 and ANDROID_KEYSTORE_PASSWORD in repository secrets. No test key is used."
+            exit 1
+          fi
 
       - name: Prepare keystore
         working-directory: android
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
         run: |
-          if [ -n "$KS_B64" ]; then
-            echo "$KS_B64" | base64 -d > android.keystore
-          elif [ ! -f android.keystore ]; then
-            keytool -genkeypair -v -keystore android.keystore -alias koreaunlocked -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass "$KS_PASS" -keypass "$KS_PASS" -dname "CN=Korea Unlocked, O=Korea Unlocked, C=KR"
-          fi
+          echo "$KS_B64" | base64 -d > android.keystore
           keytool -list -v -keystore android.keystore -alias koreaunlocked -storepass "$KS_PASS" | grep "SHA256:" | tee fingerprint.txt
 
       - name: Generate the Android project
