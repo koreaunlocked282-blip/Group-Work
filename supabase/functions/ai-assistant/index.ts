@@ -17,15 +17,15 @@ const SITE = (Deno.env.get('SITE_URL') ?? 'https://group-work-mu.vercel.app').re
 
 // keyword -> report category, used only to pick which approved public stories to look up
 const TOPICS: [RegExp, string][] = [
-  [/landlord|deposit|rent|lease|housing|dorm|apartment|evict|월세|보증금|집주인|전세/i, 'housing_landlord'],
-  [/part-?time|boss|wage|salary|employer|workplace|job|fired|overtime|알바|아르바이트|사장|임금|월급/i, 'workplace_parttime'],
-  [/professor|class|grade|university|campus|lecture|exam|교수|수업|대학|학점/i, 'university_classroom'],
+  [/landlord|deposit|\brent(?:al|ed|ing)?\b|lease|housing|dorm|apartment|evict|월세|보증금|집주인|전세/i, 'housing_landlord'],
+  [/part-?time|boss|wage|salary|employer|workplace|\bjobs?\b|fired|overtime|알바|아르바이트|사장|임금|월급/i, 'workplace_parttime'],
+  [/professor|\bclass(?:es)?\b|grade|university|campus|lecture|\bexams?\b|교수|수업|대학|학점/i, 'university_classroom'],
   [/racis|race|racial|slur|인종/i, 'racism'],
   [/language|korean only|translate|accent|한국어|언어/i, 'language_discrimination'],
   [/insult|verbal|yell|harass|괴롭|욕설/i, 'harassment_verbal'],
-  [/online|internet|social media|dm|comment|온라인|악플/i, 'online_harassment'],
-  [/visa|immigration|arc|출입국|비자|체류/i, 'immigration_admin'],
-  [/bus|subway|train|taxi|street|public space|지하철|버스|택시/i, 'public_transport_space'],
+  [/online|internet|social media|\bdm\b|comment|온라인|악플/i, 'online_harassment'],
+  [/visa|immigration|\barc\b|출입국|비자|체류/i, 'immigration_admin'],
+  [/\bbus\b|subway|train|taxi|street|public space|지하철|버스|택시/i, 'public_transport_space'],
   [/club|nightclub|\bbar\b|\bpub\b|restaurant|cafe|shop|store|sauna|bath|refus|denied entry|no foreigners|클럽|식당|카페|사우나/i, 'public_service_business'],
   [/mosque|religio|asylum|refugee|covid|relief|migrant|이슬람|난민|이주/i, 'other'],
   [/hospital|clinic|doctor|insurance|병원|의료|보험/i, 'healthcare_service'],
