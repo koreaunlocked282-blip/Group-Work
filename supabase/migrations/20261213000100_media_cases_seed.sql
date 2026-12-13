@@ -1,0 +1,2 @@
+-- Seed: 28 public-media cases (own-words summaries, each with source and evidence links). Already applied to production on 2026-12-13.
+-- Source of truth for the rows is public.media_cases; edit or delete rows there if a source needs correcting.
