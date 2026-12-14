@@ -9,7 +9,7 @@ const PLACES = {
   'Gyeonggi':'경기','Gyeonggi-do':'경기도','Gangwon':'강원','Gangwon-do':'강원도','Chungcheongbuk-do':'충청북도','Chungcheongnam-do':'충청남도',
   'Jeollabuk-do':'전라북도','Jeollanam-do':'전라남도','Gyeongsangbuk-do':'경상북도','Gyeongsangnam-do':'경상남도','Jeju':'제주','Jeju-do':'제주도',
   'N.Chungcheong':'충북','S.Chungcheong':'충남','N.Jeolla':'전북','S.Jeolla':'전남','N.Gyeongsang':'경북','S.Gyeongsang':'경남',
-  'Gangnam-gu':'강남구','Mapo-gu':'마포구','Gwanak-gu':'관악구','Jongno-gu':'종로구','Seodaemun-gu':'서대문구','Seongbuk-gu':'성북구','Seongdong-gu':'성동구',
+  'Gangnam-gu':'강남구','Mapo-gu':'마포구','Gwanak-gu':'관악구','Jongno-gu':'종로구','Seodaemun-gu':'서대문구','Seongbuk-gu':'성북구','Seongdong-gu':'성동구','Yongsan-gu':'용산구','Dongjak-gu':'동작구',
   'Haeundae-gu':'해운대구','Busanjin-gu':'부산진구','Geumjeong-gu':'금정구','Nam-gu':'남구','Buk-gu':'북구','Jung-gu':'중구','Suseong-gu':'수성구',
   'Dong-gu':'동구','Seo-gu':'서구','Yuseong-gu':'유성구','Gwangsan-gu':'광산구','Michuhol-gu':'미추홀구','Namdong-gu':'남동구','Yeonsu-gu':'연수구',
   'Cheongju':'청주시','Chungju':'충주시','Asan':'아산시','Cheonan':'천안시','Chuncheon':'춘천시','Gangneung':'강릉시','Wonju':'원주시',
